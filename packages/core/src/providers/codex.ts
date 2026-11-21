@@ -128,7 +128,7 @@ export function readCodexEvents(output: string): {
 }
 
 export interface CodexOptions {
-  /** Empty: the model set in Codex itself (~/.codex/config.toml). */
+  /** Empty: Codex's own default model (the editor's config.toml is not read). */
   model: string;
   effort: string;
 }
@@ -145,19 +145,13 @@ export function codexErrorRetryable(error: string): boolean {
 }
 
 /**
- * Config overrides that keep the editor's own Codex extensions out of Kilnframe's calls: its plugins (which
- * bring Computer Use and other MCP servers), hooks and turn-end program. Measured on Codex CLI 0.169 (22 Nov
- * 2026): `-c mcp_servers={}` changes nothing, as -c tables merge into config.toml, and an MCP server written
- * by hand in config.toml still starts whatever -c says about it; only --ignore-user-config stops that one.
+ * Keeps the editor's own Codex setup out of Kilnframe's calls: config.toml (its MCP servers, plugins, hooks,
+ * turn-end program, default model and model provider) is not read; the ChatGPT sign-in in CODEX_HOME still is.
+ * Measured on Codex CLI 0.169 (22 Nov 2026): -c overrides merge into config.toml, and an MCP server written
+ * there by hand (the ChatGPT app's node_repl) started in every call whatever -c said; this flag alone stops
+ * it. A call needs no tools: the model and the effort are given on the command line.
  */
-export const CODEX_ISOLATION = [
-  "-c",
-  "notify=[]",
-  "-c",
-  "features.hooks=false",
-  "-c",
-  "features.plugins=false",
-];
+export const CODEX_ISOLATION = ["--ignore-user-config"];
 
 export class CodexProvider implements TextProvider {
   readonly name = "codex";
