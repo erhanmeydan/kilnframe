@@ -146,8 +146,8 @@ export async function renderCaptions(
       await joinPieces(pieces, video, join(projectDir, "pieces.txt"));
     }
   } finally {
-    for (const piece of pieces) rmSync(piece, { force: true });
-    rmSync(join(projectDir, "pieces.txt"), { force: true });
+    for (const piece of pieces) removeTempDir(piece);
+    removeTempDir(join(projectDir, "pieces.txt"));
   }
   const srt = join(outDir, `captions-${n}.srt`);
   writeFileSync(srt, `${toSrt(captionLines(o.doc.lines), o.srtOffsetS ?? 0)}\n`);

@@ -144,14 +144,19 @@ export function codexErrorRetryable(error: string): boolean {
   );
 }
 
-/** Config overrides that keep the editor's own Codex extensions out of Kilnframe's calls. */
+/**
+ * Config overrides that keep the editor's own Codex extensions out of Kilnframe's calls: its plugins (which
+ * bring Computer Use and other MCP servers), hooks and turn-end program. Measured on Codex CLI 0.169 (22 Nov
+ * 2026): `-c mcp_servers={}` changes nothing, as -c tables merge into config.toml, and an MCP server written
+ * by hand in config.toml still starts whatever -c says about it; only --ignore-user-config stops that one.
+ */
 export const CODEX_ISOLATION = [
-  "-c",
-  "mcp_servers={}",
   "-c",
   "notify=[]",
   "-c",
   "features.hooks=false",
+  "-c",
+  "features.plugins=false",
 ];
 
 export class CodexProvider implements TextProvider {

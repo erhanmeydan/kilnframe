@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { mkdirSync, readdirSync, rmSync } from "node:fs";
+import { removeTempDir } from "./temp-dir.js";
 import { join } from "node:path";
 import { ffmpegPath } from "./config.js";
 import { snapshotProject, type CheckFinding } from "./hyperframes.js";
@@ -84,6 +85,6 @@ export async function failurePicture(
   } catch {
     return null;
   } finally {
-    rmSync(shots, { recursive: true, force: true });
+    removeTempDir(shots);
   }
 }

@@ -8,6 +8,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { removeTempDir } from "../temp-dir.js";
 import { basename, dirname, join, resolve } from "node:path";
 import { checkProject, renderProject, type CheckFinding } from "../hyperframes.js";
 import { cachedShooter, snapshotShooter } from "../shots.js";
@@ -223,7 +224,7 @@ export async function renderPlan(o: RenderPlanOptions): Promise<RenderPlanResult
     rmSync(sharedShotsDir(outDir), { recursive: true, force: true });
     stills = shot.stills.map((f) => join(stillsDir, basename(f)));
   } finally {
-    rmSync(nextDir, { recursive: true, force: true });
+    removeTempDir(nextDir);
   }
   if (o.stillsOnly)
     return {

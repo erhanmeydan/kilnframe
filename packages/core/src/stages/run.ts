@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { removeTempDir } from "../temp-dir.js";
 import { dirname, join, resolve } from "node:path";
 import type { Defaults } from "../config.js";
 import { checkProject, isUnexplained, sceneOfFinding, type CheckFinding } from "../hyperframes.js";
@@ -240,7 +241,7 @@ export async function validateAndRepair(a: RepairLoopOptions): Promise<number> {
         for (const [id, findings] of isolated) byScene.set(id, findings);
       } finally {
         // a small project per scene, each with its own copy of vendor/: not kept
-        rmSync(isolateDir, { recursive: true, force: true });
+        removeTempDir(isolateDir);
       }
     }
     if (unattributed.length) {
