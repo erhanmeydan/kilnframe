@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
+import { removeTempDir } from "./temp-dir.js";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ffmpegPath, modelsDir, type Defaults } from "./config.js";
@@ -39,7 +40,7 @@ export async function probeGpu(gsapFile: string): Promise<GpuStatus> {
     const r = await runHyperframes(["check", "--no-contrast"], dir);
     return parseGpuLine(`${r.stdout}\n${r.stderr}`);
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    removeTempDir(dir);
   }
 }
 

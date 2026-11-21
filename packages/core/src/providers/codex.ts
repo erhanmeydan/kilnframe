@@ -1,6 +1,7 @@
 import { runAgent, spawnAgent, spawnAgentSync, type AgentRun } from "./agent-binary.js";
 import { runAgentProcess, type AgentRunResult } from "./agent-run.js";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { removeTempDir } from "../temp-dir.js";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -231,7 +232,7 @@ export class CodexProvider implements TextProvider {
         },
       };
     } finally {
-      rmSync(dir, { recursive: true, force: true });
+      removeTempDir(dir);
     }
   }
 
