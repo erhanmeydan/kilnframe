@@ -27,6 +27,16 @@ describe("running an agent CLI", () => {
     expect(r.stderr).toBe("signed out");
   });
 
+  it("says the CLI is not installed when there is no such program", async () => {
+    const proc = spawn("kilnframe-no-such-agent-cli", [], { stdio: "pipe" });
+    const err = await runAgentProcess(proc, "", { label: "Codex", timeoutMs: 10_000 }).catch(
+      (e: unknown) => e,
+    );
+    expect(err).toBeInstanceOf(ProviderError);
+    expect((err as ProviderError).retryable).toBe(false);
+    expect((err as ProviderError).message).toMatch(/^Codex is not installed/);
+  });
+
   it("stops a run past the timeout with a retryable error, also one that ignores SIGTERM", async () => {
     const proc = node("process.on('SIGTERM',()=>{});setInterval(()=>{},1000)");
     const err = await runAgentProcess(proc, "", {

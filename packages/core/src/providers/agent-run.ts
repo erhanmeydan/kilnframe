@@ -92,8 +92,19 @@ export function runAgentProcess(
         timers.push(setTimeout(() => settle(() => reject(timeoutError())), 15_000));
       }, o.timeoutMs),
     );
-    proc.on("error", (err) =>
-      settle(() => reject(new ProviderError(`Could not start ${o.label}: ${err.message}`, false))),
+    proc.on("error", (err: NodeJS.ErrnoException) =>
+      settle(() =>
+        reject(
+          // no such program (a CLI chosen in the settings but never installed, or installed where it is not
+          // looked for): said in the same words as the providers' own check, which the app recognises
+          err.code === "ENOENT"
+            ? new ProviderError(
+                `${o.label} is not installed on this computer. Install it, or pick another AI in the settings.`,
+                false,
+              )
+            : new ProviderError(`Could not start ${o.label}: ${err.message}`, false),
+        ),
+      ),
     );
     const done = (code: number | null) =>
       settle(() =>
