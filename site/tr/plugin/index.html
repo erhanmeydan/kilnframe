@@ -128,7 +128,7 @@
                 "name": "Hangi yapay zeka modelleriyle çalışır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi dört modeli aynı klip üzerinde karşılaştırıyor."
+                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi beş modeli aynı klip üzerinde karşılaştırıyor."
                 }
               },
               {
@@ -999,7 +999,7 @@
           <div class="head">
             <span class="tc">10 · BENCHMARK</span>
             <div>
-              <h2>Yirmi dört model, tek klip.</h2>
+              <h2>Yirmi beş model, tek klip.</h2>
               <p>
                 Aynı 11 saniyelik aralık ve üç kare, Beyaz Tahta stili, Otomatik mod. Her model
                 planladı, tam ekran ya da üst katman kararını verdi, kodu yazdı ve render aldı.
@@ -1280,6 +1280,17 @@
               ></video>
               <figcaption>MiniMax M3.1 Flash<i>14,6 dk</i></figcaption>
             </figure>
+            <figure data-via="key">
+              <video
+                src="../../assets/bench/minimax-m4.mp4"
+                poster="../../assets/bench/minimax-m4.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>MiniMax M4<i>3,0 dk</i></figcaption>
+            </figure>
             <figure data-via="local" data-cheap>
               <video
                 src="../../assets/bench/qwen-3-8-27b-local.mp4"
@@ -1443,6 +1454,12 @@
                   <td class="n" data-sort="14.6">14,6 dk</td>
                   <td class="n" data-sort="0.0">ücretsiz</td>
                 </tr>
+                <tr data-via="key">
+                  <td>MiniMax M4</td>
+                  <td>OpenRouter</td>
+                  <td class="n" data-sort="3.0">3,0 dk</td>
+                  <td class="n" data-sort="0.19">0,19 $</td>
+                </tr>
                 <tr data-via="local" data-cheap>
                   <td>Qwen 3.8 27B</td>
                   <td>LM Studio, yerel</td>
@@ -1468,7 +1485,10 @@
             üzerinden eklendi (GPT 6.2 henüz ChatGPT planında yok); Claude Fable 5.2 ve Gemini 4
             Carbon aynı gün güncel sürümle yeniden ölçüldü. Qwen iki sahneyi de tam ekran çizdi. GLM
             5.4 2 Aralık'ta OpenRouter üzerinden eklendi, onarıma gerek kalmadı; çizimleri daha
-            seyrek, son sahnesi neredeyse boş.
+            seyrek, son sahnesi neredeyse boş. MiniMax M4 3 Aralık'ta OpenRouter üzerinden eklendi,
+            onarıma gerek kalmadı. Kilnframe'in bir sonraki güncellemesinden itibaren onun için
+            ayarladığı orta düşünme seviyesiyle ölçüldü; varsayılan seviyede cevabı yarıda kesilene
+            kadar düşündü.
           </p>
           <p class="note">
             Yerel modelleri ayrıca dört farklı bilgisayarda test ettik: Qwen 3.8 27B ve Inkling 2
@@ -1530,7 +1550,7 @@
                 Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla;
                 Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax,
                 Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio ya da Ollama'daki yerel bir
-                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi dört
+                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi beş
                 modeli aynı klip üzerinde karşılaştırıyor.
               </p>
             </details>
