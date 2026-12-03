@@ -158,11 +158,13 @@
         "OpenRouter takes 5.5% (at least $0.80) when credits are bought; model prices are passed through",
         "suggested models each saw the red-square test with a real key (2026-10-08); minimax/minimax-m3 left out of the suggestions because OpenRouter routes it across 13 hosts and one (StreamLake) misread the square, it stays reachable under All Models",
         "reasoningEffort: GLM 5.3 Flash thought until it hit the 64k output limit on a whiteboard scene (11 Oct 2026); \"medium\" leaves about half of the limit to the answer (openrouter.ai/docs/use-cases/reasoning-tokens)",
+        "minimax/minimax-m4 thought until a compose reply was cut off at the 64k output limit in both of two whiteboard benchmark runs (3 Dec 2026); with \"medium\" the same run finished in 3.0 min for about $0.19, no repair rounds",
         "z-ai/glm-5.3-flash suggested since 13 Oct 2026: a whiteboard benchmark run finished in 2.3 min for about $0.01 with the medium setting; its details are weaker than the others, so the site marks it experimental"
       ],
       "keyUrl": "https://openrouter.ai/settings/keys",
       "reasoningEffort": {
-        "z-ai/glm-5.3-flash": "medium"
+        "z-ai/glm-5.3-flash": "medium",
+        "minimax/minimax-m4": "medium"
       }
     },
     {

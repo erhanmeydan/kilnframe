@@ -681,4 +681,9 @@ describe("OpenRouter thinking", () => {
     const { providerPreset } = await import("../src/index.js");
     expect(providerPreset("openrouter")?.reasoningEffort?.["z-ai/glm-5.3-flash"]).toBe("medium");
   });
+
+  it("gives MiniMax M4 the medium thinking level in the OpenRouter preset", async () => {
+    const { providerPreset } = await import("../src/index.js");
+    expect(providerPreset("openrouter")?.reasoningEffort?.["minimax/minimax-m4"]).toBe("medium");
+  });
 });
