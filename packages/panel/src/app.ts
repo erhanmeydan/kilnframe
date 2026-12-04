@@ -1347,7 +1347,7 @@ function storyBox(): string {
     ["local", t("story.localName")],
   ])}
   ${st.keySet ? "" : `<div class="box warn">${t(st.speechProvider === "gemini" ? "story.noKey" : "story.noKeyEleven")}<div class="btn2 mt" data-act="settings" data-val="voice">${t("home.openSettings")}</div></div>`}
-  ${st.voicesError ? `<div class="box error">${esc(t("story.voicesFailed", { message: st.voicesError }))}</div>` : ""}
+  ${st.voicesError ? `<div class="box error">${esc(t("story.voicesFailed", { message: readableJobText(st.voicesError) ?? st.voicesError }))}</div>` : ""}
   ${st.speechProvider === "elevenlabs" && st.keySet ? `<div class="note muted">${t("story.elevenNote")}</div>` : ""}
   ${st.speechProvider === "local" ? `<div class="note muted">${t("story.localNote")}</div>` : ""}
   <div class="vlist">${voices}</div>
@@ -1590,7 +1590,8 @@ async function cloneVoice() {
     st.cloneName = "";
     await loadVoices();
   } catch (err) {
-    c.error = t("clone.failed", { message: err instanceof Error ? err.message : String(err) });
+    const why = err instanceof Error ? err.message : String(err);
+    c.error = t("clone.failed", { message: readableJobText(why) ?? why });
   } finally {
     c.running = false;
     render();

@@ -156,6 +156,8 @@ const localParams = (st: VoiceFixState, ctx: VoiceFixCtx) => {
     : {};
 };
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
+/** An error as the editor reads it: in the panel's language when the panel has words for it. */
+const said = (err: unknown) => readableJobText(message(err)) ?? message(err);
 
 /** Whether the panel should keep reading the sequence for a new In/Out while this tab is open. */
 export function voiceFixWatches(st: VoiceFixState): boolean {
@@ -380,7 +382,7 @@ async function fixJob(
   } catch (err) {
     off();
     st.stage = back;
-    st.error = t("fix.failed", { message: message(err) });
+    st.error = t("fix.failed", { message: said(err) });
     ctx.render();
   }
 }
@@ -425,7 +427,7 @@ async function start(st: VoiceFixState, ctx: VoiceFixCtx): Promise<void> {
     await readWindow(st, ctx, target, tracks[0]!);
   } catch (err) {
     st.stage = "idle";
-    st.error = t("fix.failed", { message: message(err) });
+    st.error = t("fix.failed", { message: said(err) });
     ctx.render();
   }
 }
@@ -444,7 +446,7 @@ async function pickTrack(st: VoiceFixState, ctx: VoiceFixCtx, track: number): Pr
     await readWindow(st, ctx, target, track);
   } catch (err) {
     st.stage = "idle";
-    st.error = t("fix.failed", { message: message(err) });
+    st.error = t("fix.failed", { message: said(err) });
     ctx.render();
   }
 }
@@ -671,7 +673,7 @@ async function listenSample(st: VoiceFixState, ctx: VoiceFixCtx): Promise<void> 
     }
   } catch (err) {
     st.playing = null;
-    st.error = t("clone.failed", { message: message(err) });
+    st.error = t("clone.failed", { message: said(err) });
   } finally {
     st.sampleBusy = false;
     ctx.render();
@@ -719,7 +721,7 @@ async function cloneAndRead(st: VoiceFixState, ctx: VoiceFixCtx): Promise<void> 
     ctx.store(cloneKey(st), voice);
   } catch (err) {
     st.stage = "consent";
-    st.error = t("clone.failed", { message: message(err) });
+    st.error = t("clone.failed", { message: said(err) });
     return ctx.render();
   }
   await say(st, ctx, voice);
@@ -746,7 +748,7 @@ async function place(st: VoiceFixState, ctx: VoiceFixCtx): Promise<void> {
     );
   } catch (err) {
     ctx.trace(`voice fix: place failed ${message(err)}`);
-    st.error = message(err);
+    st.error = said(err);
   } finally {
     st.placing = false;
     ctx.render();
