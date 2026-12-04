@@ -171,12 +171,15 @@ export async function voiceFixOpened(st: VoiceFixState, ctx: VoiceFixCtx): Promi
   if (!ctx.connected()) return;
   if (st.stage === "idle")
     st.provider = ctx.stored("voice-fix-provider") === "local" ? "local" : "elevenlabs";
+  const asked = st.provider;
   try {
     const reply = await ctx.request(
-      { type: "speech.voices", provider: st.provider, ...localParams(st, ctx) },
+      { type: "speech.voices", provider: asked, ...localParams(st, ctx) },
       "voices",
       30_000,
     );
+    // the editor switched provider while this reply was on its way: it says nothing about the new one
+    if (st.provider !== asked) return;
     st.keySet = Boolean(reply.keySet);
   } catch (err) {
     ctx.trace(`voice fix: no voice list ${message(err)}`);

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { newVoiceFix, voiceFixAct, voiceFixBox, type VoiceFixState } from "../src/voice-fix";
+import {
+  newVoiceFix,
+  voiceFixAct,
+  voiceFixBox,
+  voiceFixOpened,
+  type VoiceFixState,
+} from "../src/voice-fix";
 
 const SEQ = {
   id: "seq-1",
@@ -205,6 +211,28 @@ describe("voice fix panel", () => {
     const mid = atStage("edit");
     voiceFixAct(mid, ctx, "fix-provider", "local");
     expect(mid.provider).toBe("elevenlabs");
+  });
+
+  it("ignores a voice list that comes back after the editor switched provider", async () => {
+    const { ctx } = fakeCtx();
+    const replies: ((r: Record<string, unknown>) => void)[] = [];
+    (ctx as unknown as { request: (m: Msg) => Promise<unknown> }).request = (m: Msg) =>
+      new Promise((resolve) => {
+        replies.push((r) => resolve({ ...r, asked: m.provider }));
+      });
+    const st = atStage("placed", { keySet: null, provider: "elevenlabs" });
+    const first = voiceFixOpened(st, ctx);
+    // ElevenLabs is asked, then the editor switches to Local before the answer comes
+    st.provider = "local";
+    const second = voiceFixOpened(st, ctx);
+    expect(replies).toHaveLength(2);
+    // Local answers first (a key is not needed), then the late ElevenLabs reply says "no key"
+    replies[1]!({ keySet: true });
+    await second;
+    replies[0]!({ keySet: false });
+    await first;
+    expect(st.provider).toBe("local");
+    expect(st.keySet).toBe(true);
   });
 
   it("clones and reads on the local server when the fix is local, keeping its clone apart from ElevenLabs'", async () => {
