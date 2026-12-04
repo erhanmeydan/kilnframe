@@ -88,6 +88,7 @@ import { isOtherVideo, videoBusy } from "./video-switch";
 import { rangeWatch, within, type QuickRange } from "./range-watch";
 import { storyMusicNote } from "./story-music";
 import { OWN_MAX_S, ownParagraphs, ownSummary, ownTitle, storySeconds } from "./story-own";
+import { reconcileVoices } from "./story-voices";
 import { MIN_PREMIERE } from "./premiere-version";
 import { grow, growAll } from "./grow";
 import { lang, localized, pickLang, setLang, t, type LangSetting, type MessageKey } from "./i18n";
@@ -1614,9 +1615,11 @@ async function loadVoices() {
   st.keySet = Boolean(reply.keySet);
   st.musicKeySet = Boolean(reply.musicKeySet ?? reply.keySet);
   st.voicesError = reply.error ? String(reply.error) : null;
-  // an ElevenLabs voice deleted from the account, or none chosen yet: the first of the list
-  if (st.voices.length && !st.voices.some((v) => v.name === st.voice))
-    st.voice = st.voices[0]?.name ?? "";
+  // an ElevenLabs voice deleted from the account, or none chosen yet: the first of the list; a local
+  // server's own clone stays even when its list does not have it
+  const kept = reconcileVoices(provider, st.voices, st.voice);
+  st.voices = kept.voices;
+  st.voice = kept.voice;
 }
 
 function writeStoryJob(revise: boolean) {
