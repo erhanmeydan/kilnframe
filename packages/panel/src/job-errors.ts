@@ -44,6 +44,7 @@ export type ReadableError =
       vars: Record<string, never>;
       reasons: [];
     }
+  | { key: "job.localSpeechNotRunning"; vars: { url: string }; reasons: [] }
   | { key: "job.geminiFreeTier"; vars: { limit: number; hours: number }; reasons: [] }
   | { key: "job.geminiFreeTierNoWait"; vars: { limit: number }; reasons: [] }
   | {
@@ -132,6 +133,9 @@ export function readableJobError(message: string): ReadableError | null {
   }
   if (message.includes("LM Studio is not running."))
     return { key: "job.lmstudioNotRunning", vars: {}, reasons: [] };
+  // the local voice server is not answering (the core says where it looked)
+  const speech = /Could not reach the speech server at (\S+?): /.exec(message);
+  if (speech) return { key: "job.localSpeechNotRunning", vars: { url: speech[1]! }, reasons: [] };
   if (message.includes("Ollama is not running."))
     return { key: "job.ollamaNotRunning", vars: {}, reasons: [] };
   if (message.includes("The model's context in Ollama is too small"))

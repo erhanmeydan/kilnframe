@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readableJobError } from "../src/job-errors";
+import { readableJobError, readableJobText } from "../src/job-errors";
 import en from "../src/locales/en.json";
 import tr from "../src/locales/tr.json";
 
@@ -58,6 +58,28 @@ describe("job errors in the panel's language", () => {
     );
     expect(tr["job.lmstudioNotRunning"]).toContain("çalışmıyor");
     expect(tr["job.ollamaNotRunning"]).toContain("çalışmıyor");
+  });
+
+  it("says in the panel's language that the local voice server is not running", () => {
+    const down = "Could not reach the speech server at http://127.0.0.1:8890: fetch failed";
+    expect(readableJobError(down)).toEqual({
+      key: "job.localSpeechNotRunning",
+      vars: { url: "http://127.0.0.1:8890" },
+      reasons: [],
+    });
+    expect(readableJobText(`Story failed. ${down}`)).toBe(
+      "The local voice server is not running at http://127.0.0.1:8890. Start it and try again.",
+    );
+    expect(tr["job.localSpeechNotRunning"]).toContain("çalışmıyor");
+    expect(tr["job.localSpeechNotRunning"]).toContain("{url}");
+    expect(en["job.localSpeechNotRunning"]).toContain("{url}");
+  });
+
+  it("writes the local voice's option labels in Title Case in both languages", () => {
+    for (const key of ["story.localName", "fix.providerLocal"] as const) {
+      expect(en[key]).toBe("Local Voice");
+      expect(tr[key]).toBe("Yerel Ses");
+    }
   });
 
   it("has the context sentence in both languages, without dashes in Turkish", () => {
