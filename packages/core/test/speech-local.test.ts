@@ -110,6 +110,37 @@ describe("the local voice catalog entry", () => {
   });
 });
 
+/** A mono WAV with the given format code, bit depth and sample bytes; `extensible` wraps the code in a sub-format GUID. */
+function rawWav(
+  data: Buffer,
+  format: number,
+  bits: number,
+  rate = 24000,
+  extensible = false,
+): Buffer {
+  const fmtSize = extensible ? 40 : 16;
+  const head = Buffer.alloc(20 + fmtSize + 8);
+  head.write("RIFF", 0, "ascii");
+  head.writeUInt32LE(head.length - 8 + data.length, 4);
+  head.write("WAVE", 8, "ascii");
+  head.write("fmt ", 12, "ascii");
+  head.writeUInt32LE(fmtSize, 16);
+  head.writeUInt16LE(extensible ? 0xfffe : format, 20);
+  head.writeUInt16LE(1, 22);
+  head.writeUInt32LE(rate, 24);
+  head.writeUInt32LE((rate * bits) / 8, 28);
+  head.writeUInt16LE(bits / 8, 32);
+  head.writeUInt16LE(bits, 34);
+  if (extensible) {
+    head.writeUInt16LE(22, 36);
+    head.writeUInt16LE(bits, 38);
+    head.writeUInt16LE(format, 44);
+  }
+  head.write("data", 20 + fmtSize, "ascii");
+  head.writeUInt32LE(data.length, 24 + fmtSize);
+  return Buffer.concat([head, data]);
+}
+
 describe("OpenAICompatibleSpeechProvider", () => {
   it("posts the OpenAI speech request and reads the WAV back as PCM", async () => {
     const server = await fakeServer(() => ({ body: pcmWav(tone(0.5), 22050) }));
@@ -183,6 +214,45 @@ describe("OpenAICompatibleSpeechProvider", () => {
         voice: "v",
       }),
     ).rejects.toThrow(/did not return a WAV/);
+  });
+
+  it("converts float32, 24-bit and 32-bit WAVs to 16-bit samples and refuses other formats", async () => {
+    const values = [0, 0.5, -0.5, 1.5, -2];
+    const want = [0, 16384, -16384, 32767, -32768];
+    const f32 = Buffer.alloc(values.length * 4);
+    values.forEach((v, i) => f32.writeFloatLE(v, i * 4));
+    const i24 = Buffer.alloc(values.length * 3);
+    want.forEach((v, i) => i24.writeIntLE(v * 256, i * 3, 3));
+    const i32 = Buffer.alloc(values.length * 4);
+    want.forEach((v, i) =>
+      i32.writeInt32LE(Math.max(-2147483648, Math.min(2147483647, v * 65536)), i * 4),
+    );
+    const run = async (wav: Buffer) => {
+      const server = await fakeServer(() => ({ body: wav }));
+      return new OpenAICompatibleSpeechProvider({ baseUrl: server.url, model: "m" }).synthesize({
+        text: "x",
+        voice: "v",
+      });
+    };
+    const samples = (b: Buffer) =>
+      Array.from({ length: b.length / 2 }, (_, i) => b.readInt16LE(i * 2));
+    for (const wav of [
+      rawWav(f32, 3, 32),
+      rawWav(f32, 3, 32, 24000, true),
+      rawWav(i24, 1, 24),
+      rawWav(i32, 1, 32),
+    ]) {
+      const out = await run(wav);
+      expect(samples(out.pcm)).toEqual(want);
+      expect(out.sampleRate).toBe(24000);
+    }
+    // one second of float32 comes out as one second of 16-bit
+    const second = await run(rawWav(Buffer.alloc(24000 * 4), 3, 32));
+    expect(second.pcm.length / 2 / second.sampleRate).toBe(1);
+    await expect(run(rawWav(Buffer.alloc(16), 1, 8))).rejects.toThrow(
+      /cannot read.*format 1, 8 bits/,
+    );
+    await expect(run(rawWav(Buffer.alloc(16), 6, 16))).rejects.toThrow(/cannot read/);
   });
 
   it("says what the server complained about, and which errors are worth a retry", async () => {
