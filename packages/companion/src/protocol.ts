@@ -1,5 +1,6 @@
 import { MusicPlanSchema } from "@kilnframe/core";
 import { z } from "zod";
+import { CLOUD_VOICE_NAME, LOCAL_VOICE_NAME_MAX } from "./voice-cache.js";
 
 export const PROTOCOL_VERSION = 2;
 
@@ -447,16 +448,26 @@ export const ClientMessageSchema = z.discriminatedUnion("type", [
     provider: SpeechProviderId.optional(),
     baseURL: SpeechBaseURL,
   }),
-  z.object({
-    type: z.literal("speech.preview"),
-    // part of a cache file name, so a plain voice name (or an ElevenLabs voice id) only
-    voice: z.string().regex(/^[A-Za-z0-9_.-]{1,60}$/),
-    language: z.string().regex(/^[A-Za-z-]{2,10}$/),
-    provider: SpeechProviderId.optional(),
-    baseURL: SpeechBaseURL,
-    /** The name the sample says, when the voice is an id. */
-    label: z.string().max(60).optional(),
-  }),
+  z
+    .object({
+      type: z.literal("speech.preview"),
+      // a local server's voice can be named anything (it is hashed into the cache file name); a cloud
+      // provider's voice is part of that file name, so a plain voice name (or an ElevenLabs voice id) only
+      voice: z.string().min(1).max(LOCAL_VOICE_NAME_MAX),
+      language: z.string().regex(/^[A-Za-z-]{2,10}$/),
+      provider: SpeechProviderId.optional(),
+      baseURL: SpeechBaseURL,
+      /** The name the sample says, when the voice is an id. */
+      label: z.string().max(60).optional(),
+    })
+    // without a provider the defaults' one decides, which the handler checks again
+    .refine(
+      (m) => m.provider === "local" || m.provider === undefined || CLOUD_VOICE_NAME.test(m.voice),
+      {
+        message: "voice: a plain voice name only",
+        path: ["voice"],
+      },
+    ),
   z.object({ type: z.literal("speech.stop") }),
   /**
    * Clones the editor's voice in their ElevenLabs account from a range exported to a job folder. The

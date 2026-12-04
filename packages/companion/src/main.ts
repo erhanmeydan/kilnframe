@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { keepWhen } from "./probe-memo.js";
+import { voicePreviewFile } from "./voice-cache.js";
 import "./system-certs.js";
 import { spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -207,10 +208,7 @@ async function main() {
         "cache",
         "voices",
       );
-      const file = join(
-        dir,
-        `${id === "local" ? "local-" : ""}${model}-${voice}-${language.slice(0, 2)}.wav`,
-      );
+      const file = voicePreviewFile(dir, id, model, voice, language);
       // a local server's voice can change under the same name (a clone made again), so it is read each time
       if (id === "local" || !existsSync(file)) {
         const entry = loadSpeechCatalog().find((p) => p.id === id);

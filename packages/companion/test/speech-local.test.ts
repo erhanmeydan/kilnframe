@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { makeCloneVoice } from "../src/clone-voice.js";
 import { ClientMessageSchema, JobParamsSchema, MemoryKeyStore } from "../src/index.js";
 import { pipelineRunner } from "../src/runner.js";
+import { voicePreviewFile } from "../src/voice-cache.js";
 
 const events = { progress: () => {}, signal: new AbortController().signal };
 const dir = () => mkdtempSync(join(tmpdir(), "kf-local-"));
@@ -83,6 +84,46 @@ describe("local speech in the companion protocol", () => {
         speechProvider: "local",
       }).success,
     ).toBe(true);
+  });
+});
+
+describe("speech.preview voice names", () => {
+  const voice = "Kilnframe: Sahne 1 ğüşiöç";
+  const preview = (provider: string | undefined, v = voice) =>
+    ClientMessageSchema.safeParse({
+      type: "speech.preview",
+      voice: v,
+      language: "tr",
+      ...(provider ? { provider } : {}),
+    });
+
+  it("takes any bounded voice name for the local provider", () => {
+    expect(preview("local").success).toBe(true);
+    expect(preview("local", "x".repeat(200)).success).toBe(true);
+    expect(preview("local", "x".repeat(201)).success).toBe(false);
+    expect(preview("local", "").success).toBe(false);
+  });
+
+  it("keeps the plain rule for a cloud provider", () => {
+    expect(preview("elevenlabs").success).toBe(false);
+    expect(preview("gemini").success).toBe(false);
+    expect(preview("gemini", "Kore").success).toBe(true);
+    // the defaults' provider decides when none is named, so the cache file name check refuses it
+    expect(() => voicePreviewFile("/c", "gemini", "m", voice, "tr")).toThrow(/cannot be previewed/);
+  });
+
+  it("puts only safe characters into the cache file name, a hash for a local voice", () => {
+    const file = voicePreviewFile("/c/voices", "local", "tts 1/ö", voice, "tr-TR");
+    expect(file).toMatch(/^\/c\/voices\/local-tts_1__-[0-9a-f]{16}-tr\.wav$/);
+    expect(voicePreviewFile("/c/voices", "local", "m", "../../etc/passwd", "en")).toMatch(
+      /^\/c\/voices\/local-m-[0-9a-f]{16}-en\.wav$/,
+    );
+    expect(voicePreviewFile("/c/voices", "local", "m", voice, "tr")).not.toBe(
+      voicePreviewFile("/c/voices", "local", "m", "Kilnframe: Sahne 2", "tr"),
+    );
+    expect(voicePreviewFile("/c/voices", "gemini", "m", "Kore", "tr")).toBe(
+      "/c/voices/m-Kore-tr.wav",
+    );
   });
 });
 
