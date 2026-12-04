@@ -12,7 +12,7 @@ your own and point Kilnframe at it.
 1. Start the server. Kilnframe expects `http://127.0.0.1:8890` unless you say otherwise.
 2. Settings, Narration and Music, "Local voice (OpenAI-compatible)": type the server's address
    (without `/v1`). Leave it empty for the default. The command-line tool reads `LOCAL_BASE_URL`.
-3. Story mode: pick **Local voice** next to Gemini and ElevenLabs. Voice Fix: pick **Local voice** on its
+3. Story mode: pick **Local Voice** next to Gemini and ElevenLabs. Voice Fix: pick **Local Voice** on its
    first screen (before you press Fix This Part).
 4. A bearer token is optional: the command-line tool reads `LOCAL_API_KEY`, the companion reads a key saved
    under the name `local` in the keychain. Without one, no Authorization header is sent.
@@ -26,7 +26,7 @@ LOCAL_BASE_URL=http://127.0.0.1:8890 \
 
 | Request                                                    | Needed | Notes                                                                                                                                                                                                                               |
 | ---------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /v1/audio/speech`                                    | yes    | JSON `{ model, input, voice, response_format: "wav", instructions? }`. Answer a mono 16-bit WAV (any sample rate; it is resampled to 48 kHz).                                                                                       |
+| `POST /v1/audio/speech`                                    | yes    | JSON `{ model, input, voice, response_format: "wav", instructions? }`. Answer a mono WAV (16, 24 or 32-bit PCM, or 32-bit float; it is converted to 16-bit) (any sample rate; it is resampled to 48 kHz).                           |
 | `GET /v1/audio/voices`                                     | no     | `{ "data": [{ "id": "anna" }] }` or `{ "voices": [{ "name": "anna" }] }`. Without it the panel offers one voice, `default`, which is also what is sent when no voice was chosen for this provider; most servers accept `alloy` too. |
 | `POST /v1/audio/voices` (multipart `name`, `audio_sample`) | no     | Makes a voice from a recording and answers `{ "id": "..." }`. Used by "Clone a Voice" and by Voice Fix. Without it, cloning says the server cannot.                                                                                 |
 
