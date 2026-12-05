@@ -128,7 +128,7 @@
                 "name": "Hangi yapay zeka modelleriyle çalışır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi beş modeli aynı klip üzerinde karşılaştırıyor."
+                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi yedi modeli aynı klip üzerinde karşılaştırıyor."
                 }
               },
               {
@@ -999,7 +999,7 @@
           <div class="head">
             <span class="tc">10 · BENCHMARK</span>
             <div>
-              <h2>Yirmi beş model, tek klip.</h2>
+              <h2>Yirmi yedi model, tek klip.</h2>
               <p>
                 Aynı 11 saniyelik aralık ve üç kare, Beyaz Tahta stili, Otomatik mod. Her model
                 planladı, tam ekran ya da üst katman kararını verdi, kodu yazdı ve render aldı.
@@ -1302,6 +1302,28 @@
               ></video>
               <figcaption>Qwen 3.8 27B, yerel<i>121,5 dk</i></figcaption>
             </figure>
+            <figure data-via="local" data-cheap>
+              <video
+                src="../../assets/bench/qwen4-35b-a3b-local.mp4"
+                poster="../../assets/bench/qwen4-35b-a3b-local.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>Qwen4 35B A3B, yerel<i>12,2 dk</i></figcaption>
+            </figure>
+            <figure data-via="local" data-cheap>
+              <video
+                src="../../assets/bench/nemotron-3-5-super-vl-local.mp4"
+                poster="../../assets/bench/nemotron-3-5-super-vl-local.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>Nemotron 3.5 Super VL, yerel<i>25,5 dk</i></figcaption>
+            </figure>
           </div>
           <div class="scroll">
             <table class="runs">
@@ -1466,6 +1488,18 @@
                   <td class="n" data-sort="121.5">121,5 dk</td>
                   <td class="n" data-sort="0.0">ücretsiz</td>
                 </tr>
+                <tr data-via="local" data-cheap>
+                  <td>Qwen4 35B A3B</td>
+                  <td>llama.cpp, yerel</td>
+                  <td class="n" data-sort="12.2">12,2 dk</td>
+                  <td class="n" data-sort="0.0">ücretsiz</td>
+                </tr>
+                <tr data-via="local" data-cheap>
+                  <td>Nemotron 3.5 Super VL</td>
+                  <td>llama.cpp, yerel</td>
+                  <td class="n" data-sort="25.5">25,5 dk</td>
+                  <td class="n" data-sort="0.0">ücretsiz</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -1488,7 +1522,12 @@
             çizimleri daha seyrek, son sahnesi neredeyse boş. MiniMax M4 3 Aralık'ta OpenRouter
             üzerinden eklendi, onarıma gerek kalmadı. Kilnframe'in bir sonraki güncellemesinden
             itibaren onun için ayarladığı orta düşünme seviyesiyle ölçüldü; varsayılan seviyede
-            cevabı yarıda kesilene kadar düşündü.
+            cevabı yarıda kesilene kadar düşündü. Qwen4 35B A3B ve Nemotron 3.5 Super VL 4 Aralık'ta
+            128 GB'lık bir Mac'te llama.cpp üzerinden, özel uç nokta olarak, düşünme açık eklendi;
+            ikisi de onarıma gerek kalmadan bitti. Qwen4 bütün yerel modellerin en iyisi;
+            Nemotron'un sahneleri sade, bindirmesindeki çizgiler koyu görüntüde zor seçiliyor. Yerel
+            modelde düşünmeyi kapatmayın: aynı test birkaç dakikaya iniyor ama sahneler belirgin
+            şekilde bozuluyor.
           </p>
           <p class="note">
             Yerel modelleri ayrıca dört farklı bilgisayarda test ettik: Qwen 3.8 27B ve Inkling 2
@@ -1550,7 +1589,7 @@
                 Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla;
                 Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax,
                 Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio ya da Ollama'daki yerel bir
-                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi beş
+                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi yedi
                 modeli aynı klip üzerinde karşılaştırıyor.
               </p>
             </details>

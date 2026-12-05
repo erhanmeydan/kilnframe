@@ -131,7 +131,7 @@
                 "name": "Which AI models does it work with?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Your Claude, ChatGPT or Grok plan through Claude Code, Codex or Grok CLI; your Google account through Antigravity CLI; API keys for Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai and OpenRouter; or a local model in LM Studio or Ollama. Only models that can see images are offered. The benchmark above compares twenty-five of them on the same clip."
+                  "text": "Your Claude, ChatGPT or Grok plan through Claude Code, Codex or Grok CLI; your Google account through Antigravity CLI; API keys for Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai and OpenRouter; or a local model in LM Studio or Ollama. Only models that can see images are offered. The benchmark above compares twenty-seven of them on the same clip."
                 }
               },
               {
@@ -991,7 +991,7 @@
           <div class="head">
             <span class="tc">10 · BENCHMARK</span>
             <div>
-              <h2>Twenty-five models, one clip.</h2>
+              <h2>Twenty-seven models, one clip.</h2>
               <p>
                 The same 11 second range and three frames, Whiteboard style, Automatic mode. Every
                 model planned, chose fullscreen or overlay, wrote the code and rendered. All of them
@@ -1294,6 +1294,28 @@
               ></video>
               <figcaption>Qwen 3.8 27B, local<i>121.5 min</i></figcaption>
             </figure>
+            <figure data-via="local" data-cheap>
+              <video
+                src="../assets/bench/qwen4-35b-a3b-local.mp4"
+                poster="../assets/bench/qwen4-35b-a3b-local.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>Qwen4 35B A3B, local<i>12.2 min</i></figcaption>
+            </figure>
+            <figure data-via="local" data-cheap>
+              <video
+                src="../assets/bench/nemotron-3-5-super-vl-local.mp4"
+                poster="../assets/bench/nemotron-3-5-super-vl-local.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>Nemotron 3.5 Super VL, local<i>25.5 min</i></figcaption>
+            </figure>
           </div>
           <div class="scroll">
             <table class="runs">
@@ -1456,6 +1478,18 @@
                   <td class="n" data-sort="121.5">121.5 min</td>
                   <td class="n" data-sort="0.0">free</td>
                 </tr>
+                <tr data-via="local" data-cheap>
+                  <td>Qwen4 35B A3B</td>
+                  <td>llama.cpp, local</td>
+                  <td class="n" data-sort="12.2">12.2 min</td>
+                  <td class="n" data-sort="0.0">free</td>
+                </tr>
+                <tr data-via="local" data-cheap>
+                  <td>Nemotron 3.5 Super VL</td>
+                  <td>llama.cpp, local</td>
+                  <td class="n" data-sort="25.5">25.5 min</td>
+                  <td class="n" data-sort="0.0">free</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -1478,7 +1512,12 @@
             through OpenRouter, with no repair rounds; its drawings are sparser and its last scene
             is nearly empty. MiniMax M4 was added on 3 December through OpenRouter, with no repair
             rounds, at the medium thinking level that Kilnframe sets for it from the next update; at
-            its default level it thought until its reply was cut off.
+            its default level it thought until its reply was cut off. Qwen4 35B A3B and Nemotron 3.5
+            Super VL were added on 4 December on a 128 GB Mac through llama.cpp as a custom
+            endpoint, with thinking on; both finished with no repair rounds. Qwen4 is the best of
+            the local models; Nemotron's scenes are plain and the lines of its overlay are hard to
+            see on dark footage. Keep thinking on with a local model: the same test then takes a few
+            minutes, but the scenes get clearly worse.
           </p>
         </div>
       </section>
@@ -1540,8 +1579,8 @@
                 Your Claude, ChatGPT or Grok plan through Claude Code, Codex or Grok CLI; your
                 Google account through Antigravity CLI; API keys for Claude, OpenAI, Gemini, xAI,
                 MiniMax, Z.ai and OpenRouter; or a local model in LM Studio or Ollama. Only models
-                that can see images are offered. The benchmark above compares twenty-five of them on
-                the same clip.
+                that can see images are offered. The benchmark above compares twenty-seven of them
+                on the same clip.
               </p>
             </details>
             <details>
