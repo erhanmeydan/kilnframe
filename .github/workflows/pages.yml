@@ -45,11 +45,11 @@ jobs:
         run: node scripts/site-changelog.mjs site
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       # IndexNow: tells Bing (and the engines that share its list) that the pages changed. The key is public
       # by design: it is the file site/fed9be2f0b40877395d989a133913fa3.txt, which proves the site is ours.
       - name: IndexNow
