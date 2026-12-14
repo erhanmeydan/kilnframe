@@ -131,7 +131,7 @@
                 "name": "Which AI models does it work with?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Your Claude, ChatGPT or Grok plan through Claude Code, Codex or Grok CLI; your Google account through Antigravity CLI; API keys for Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai and OpenRouter; or a local model in LM Studio or Ollama. Only models that can see images are offered. The benchmark above compares twenty-eight of them on the same clip."
+                  "text": "Your Claude, ChatGPT or Grok plan through Claude Code, Codex or Grok CLI; your Google account through Antigravity CLI; API keys for Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai and OpenRouter; or a local model in LM Studio or Ollama. Only models that can see images are offered. The benchmark above compares thirty of them on the same clip."
                 }
               },
               {
@@ -991,7 +991,7 @@
           <div class="head">
             <span class="tc">10 · BENCHMARK</span>
             <div>
-              <h2>Twenty-eight models, one clip.</h2>
+              <h2>Thirty models, one clip.</h2>
               <p>
                 The same 11 second range and three frames, Whiteboard style, Automatic mode. Every
                 model planned, chose fullscreen or overlay, wrote the code and rendered. All of them
@@ -1067,6 +1067,28 @@
                 preload="none"
               ></video>
               <figcaption>Claude Haiku 5.5<i>6.1 min</i></figcaption>
+            </figure>
+            <figure data-via="key">
+              <video
+                src="../assets/bench/deepseek-v4-1-flash-1214.mp4"
+                poster="../assets/bench/deepseek-v4-1-flash-1214.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>DeepSeek V4.1 Flash 1214<i>8.0 min</i></figcaption>
+            </figure>
+            <figure data-via="key" data-cheap>
+              <video
+                src="../assets/bench/deepseek-v4-1-flash-1017.mp4"
+                poster="../assets/bench/deepseek-v4-1-flash-1017.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>DeepSeek V4.1 Flash 1017<i>3.8 min</i></figcaption>
             </figure>
             <figure data-via="key">
               <video
@@ -1370,6 +1392,18 @@
                   <td class="n" data-sort="0.08">$0.08</td>
                 </tr>
                 <tr data-via="key">
+                  <td>DeepSeek V4.1 Flash 1214</td>
+                  <td>OpenRouter</td>
+                  <td class="n" data-sort="8.0">8.0 min</td>
+                  <td class="n" data-sort="0.11">$0.11</td>
+                </tr>
+                <tr data-via="key" data-cheap>
+                  <td>DeepSeek V4.1 Flash 1017</td>
+                  <td>OpenRouter</td>
+                  <td class="n" data-sort="3.8">3.8 min</td>
+                  <td class="n" data-sort="0.05">$0.05</td>
+                </tr>
+                <tr data-via="key">
                   <td>Gemini 4 Argon<b class="pick">Recommended</b></td>
                   <td>OpenRouter</td>
                   <td class="n" data-sort="3.6">3.6 min</td>
@@ -1537,7 +1571,10 @@
             to see on dark footage. Keep thinking on with a local model: the same test then takes a
             few minutes, but the scenes get clearly worse. GPT 6.3 Astra was added on 12 December
             with an OpenAI API key, with no repair rounds; it fixed its first scene twice while
-            writing it (a paper texture over the footage, then a reply without the scene).
+            writing it (a paper texture over the footage, then a reply without the scene). DeepSeek
+            V4.1 Flash 1214 and 1017 were added on 14 December through OpenRouter, with no repair
+            rounds; 1214, released that day, draws much better but took twice as long. In a separate
+            3D test 1214's scene code was cut off at the output limit twice.
           </p>
         </div>
       </section>
@@ -1599,8 +1636,8 @@
                 Your Claude, ChatGPT or Grok plan through Claude Code, Codex or Grok CLI; your
                 Google account through Antigravity CLI; API keys for Claude, OpenAI, Gemini, xAI,
                 MiniMax, Z.ai and OpenRouter; or a local model in LM Studio or Ollama. Only models
-                that can see images are offered. The benchmark above compares twenty-eight of them
-                on the same clip.
+                that can see images are offered. The benchmark above compares thirty of them on the
+                same clip.
               </p>
             </details>
             <details>

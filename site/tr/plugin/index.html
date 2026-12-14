@@ -128,7 +128,7 @@
                 "name": "Hangi yapay zeka modelleriyle çalışır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi sekiz modeli aynı klip üzerinde karşılaştırıyor."
+                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz modeli aynı klip üzerinde karşılaştırıyor."
                 }
               },
               {
@@ -999,7 +999,7 @@
           <div class="head">
             <span class="tc">10 · BENCHMARK</span>
             <div>
-              <h2>Yirmi sekiz model, tek klip.</h2>
+              <h2>Otuz model, tek klip.</h2>
               <p>
                 Aynı 11 saniyelik aralık ve üç kare, Beyaz Tahta stili, Otomatik mod. Her model
                 planladı, tam ekran ya da üst katman kararını verdi, kodu yazdı ve render aldı.
@@ -1075,6 +1075,28 @@
                 preload="none"
               ></video>
               <figcaption>Claude Haiku 5.5<i>6,1 dk</i></figcaption>
+            </figure>
+            <figure data-via="key">
+              <video
+                src="../../assets/bench/deepseek-v4-1-flash-1214.mp4"
+                poster="../../assets/bench/deepseek-v4-1-flash-1214.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>DeepSeek V4.1 Flash 1214<i>8,0 dk</i></figcaption>
+            </figure>
+            <figure data-via="key" data-cheap>
+              <video
+                src="../../assets/bench/deepseek-v4-1-flash-1017.mp4"
+                poster="../../assets/bench/deepseek-v4-1-flash-1017.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>DeepSeek V4.1 Flash 1017<i>3,8 dk</i></figcaption>
             </figure>
             <figure data-via="key">
               <video
@@ -1380,6 +1402,18 @@
                   <td class="n" data-sort="0.08">0,08 $</td>
                 </tr>
                 <tr data-via="key">
+                  <td>DeepSeek V4.1 Flash 1214</td>
+                  <td>OpenRouter</td>
+                  <td class="n" data-sort="8.0">8,0 dk</td>
+                  <td class="n" data-sort="0.11">0,11 $</td>
+                </tr>
+                <tr data-via="key" data-cheap>
+                  <td>DeepSeek V4.1 Flash 1017</td>
+                  <td>OpenRouter</td>
+                  <td class="n" data-sort="3.8">3,8 dk</td>
+                  <td class="n" data-sort="0.05">0,05 $</td>
+                </tr>
+                <tr data-via="key">
                   <td>Gemini 4 Argon<b class="pick">Önerilen</b></td>
                   <td>OpenRouter</td>
                   <td class="n" data-sort="3.6">3,6 dk</td>
@@ -1547,7 +1581,10 @@
             modelde düşünmeyi kapatmayın: aynı test birkaç dakikaya iniyor ama sahneler belirgin
             şekilde bozuluyor. GPT 6.3 Astra 12 Aralık'ta OpenAI API anahtarıyla eklendi, onarım
             turu olmadan bitti; ilk sahnesini yazarken iki kez düzeltti (görüntünün üstünde kâğıt
-            dokusu, sonra sahnesiz bir cevap).
+            dokusu, sonra sahnesiz bir cevap). DeepSeek V4.1 Flash 1214 ve 1017 14 Aralık'ta
+            OpenRouter üzerinden eklendi, onarım turu olmadan bitti; o gün çıkan 1214 çok daha iyi
+            çiziyor ama iki kat uzun sürdü. Ayrı bir 3D testinde 1214'ün sahne kodu iki kez çıktı
+            sınırında kesildi.
           </p>
           <p class="note">
             Yerel modelleri ayrıca dört farklı bilgisayarda test ettik: Qwen 3.8 27B ve Inkling 2
@@ -1609,8 +1646,8 @@
                 Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla;
                 Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax,
                 Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio ya da Ollama'daki yerel bir
-                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark yirmi sekiz
-                modeli aynı klip üzerinde karşılaştırıyor.
+                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz modeli
+                aynı klip üzerinde karşılaştırıyor.
               </p>
             </details>
             <details>
