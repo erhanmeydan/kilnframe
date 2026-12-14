@@ -44,23 +44,64 @@ export class SpeechError extends Error {
   }
 }
 
-/** The samples of a PCM WAV file (the "data" chunk) and its sample rate; mono 16-bit expected. */
+/** The sub-format GUID of WAVE_FORMAT_EXTENSIBLE starts with the plain format code (1 or 3) in two bytes. */
+const WAVE_FORMAT_PCM = 1;
+const WAVE_FORMAT_FLOAT = 3;
+const WAVE_FORMAT_EXTENSIBLE = 0xfffe;
+
+function clip16(v: number): number {
+  return Math.max(-32768, Math.min(32767, Math.round(v)));
+}
+
+/** Converts the samples of a WAV to 16-bit PCM; any other layout is refused with a clear message. */
+function toPcm16(data: Buffer, format: number, bits: number): Buffer {
+  if (format === WAVE_FORMAT_PCM && bits === 16) return data;
+  const bytes = bits / 8;
+  const known =
+    (format === WAVE_FORMAT_PCM && (bits === 24 || bits === 32)) ||
+    (format === WAVE_FORMAT_FLOAT && (bits === 32 || bits === 64));
+  if (!known)
+    throw new SpeechError(
+      `The speech server returned a WAV this program cannot read (format ${format}, ${bits} bits); it reads 16, 24 and 32-bit PCM and 32 and 64-bit float.`,
+    );
+  const count = Math.floor(data.length / bytes);
+  const out = Buffer.alloc(count * 2);
+  for (let i = 0; i < count; i++) {
+    const at = i * bytes;
+    let v: number;
+    if (format === WAVE_FORMAT_FLOAT)
+      v = (bits === 32 ? data.readFloatLE(at) : data.readDoubleLE(at)) * 32768;
+    else if (bits === 24) v = data.readIntLE(at, 3) / 256;
+    else v = data.readInt32LE(at) / 65536;
+    out.writeInt16LE(Number.isNaN(v) ? 0 : clip16(v), i * 2);
+  }
+  return out;
+}
+
+/** The samples of a PCM or float WAV file (the "data" chunk) as 16-bit PCM, and its sample rate. */
 export function wavPcm(wav: Buffer): { pcm: Buffer; sampleRate: number; channels: number } {
   if (wav.toString("ascii", 0, 4) !== "RIFF" || wav.toString("ascii", 8, 12) !== "WAVE")
     throw new SpeechError("The speech service did not return a WAV file.");
   let off = 12;
   let sampleRate = 0;
   let channels = 1;
+  let format = WAVE_FORMAT_PCM;
+  let bits = 16;
   while (off + 8 <= wav.length) {
     const id = wav.toString("ascii", off, off + 4);
     const size = wav.readUInt32LE(off + 4);
-    if (id === "fmt ") {
+    if (id === "fmt " && off + 24 <= wav.length) {
+      format = wav.readUInt16LE(off + 8);
       channels = wav.readUInt16LE(off + 10);
       sampleRate = wav.readUInt32LE(off + 12);
+      bits = wav.readUInt16LE(off + 22);
+      // the extensible header keeps the real format in the first two bytes of its sub-format GUID
+      if (format === WAVE_FORMAT_EXTENSIBLE && size >= 40 && off + 8 + 26 <= wav.length)
+        format = wav.readUInt16LE(off + 8 + 24);
     } else if (id === "data") {
       // some streams write 0 or 0xFFFFFFFF as the data size; then the data runs to the end
       const end = size && size !== 0xffffffff ? Math.min(wav.length, off + 8 + size) : wav.length;
-      return { pcm: wav.subarray(off + 8, end), sampleRate, channels };
+      return { pcm: toPcm16(wav.subarray(off + 8, end), format, bits), sampleRate, channels };
     }
     off += 8 + size + (size % 2);
   }
