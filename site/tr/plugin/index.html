@@ -128,7 +128,7 @@
                 "name": "Hangi yapay zeka modelleriyle çalışır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz modeli aynı klip üzerinde karşılaştırıyor."
+                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz iki modeli aynı klip üzerinde karşılaştırıyor."
                 }
               },
               {
@@ -999,7 +999,7 @@
           <div class="head">
             <span class="tc">10 · BENCHMARK</span>
             <div>
-              <h2>Otuz model, tek klip.</h2>
+              <h2>Otuz iki model, tek klip.</h2>
               <p>
                 Aynı 11 saniyelik aralık ve üç kare, Beyaz Tahta stili, Otomatik mod. Her model
                 planladı, tam ekran ya da üst katman kararını verdi, kodu yazdı ve render aldı.
@@ -1357,6 +1357,28 @@
               ></video>
               <figcaption>Nemotron 3.5 Super VL, yerel<i>25,5 dk</i></figcaption>
             </figure>
+            <figure data-via="local" data-cheap>
+              <video
+                src="../../assets/bench/muse-glimmer-1-5-local.mp4"
+                poster="../../assets/bench/muse-glimmer-1-5-local.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>Muse Glimmer 1.5, yerel<i>2,4 dk</i></figcaption>
+            </figure>
+            <figure data-via="local" data-cheap>
+              <video
+                src="../../assets/bench/inkling-2-mini-local.mp4"
+                poster="../../assets/bench/inkling-2-mini-local.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>Inkling 2 Mini, yerel<i>9,5 dk</i></figcaption>
+            </figure>
           </div>
           <div class="scroll">
             <table class="runs">
@@ -1551,11 +1573,24 @@
                   <td class="n" data-sort="25.5">25,5 dk</td>
                   <td class="n" data-sort="0.0">ücretsiz</td>
                 </tr>
+                <tr data-via="local" data-cheap>
+                  <td>Muse Glimmer 1.5</td>
+                  <td>llama.cpp, RTX 5090</td>
+                  <td class="n" data-sort="2.4">2,4 dk</td>
+                  <td class="n" data-sort="0.0">ücretsiz</td>
+                </tr>
+                <tr data-via="local" data-cheap>
+                  <td>Inkling 2 Mini</td>
+                  <td>llama.cpp, RTX 5090</td>
+                  <td class="n" data-sort="9.5">9,5 dk</td>
+                  <td class="n" data-sort="0.0">ücretsiz</td>
+                </tr>
               </tbody>
             </table>
           </div>
           <p class="note">
-            Tek klip, her modelle tek deneme, bir MacBook Pro'da: yön gösterir, hüküm değildir.
+            Tek klip, her modelle tek deneme, bir MacBook Pro'da (iki yerel model RTX 5090'lı bir
+            bilgisayarda): yön gösterir, hüküm değildir.
             Liste fiyatı, çalıştırmanın API üzerinden tutacağı ücrettir; Claude ya da ChatGPT
             planıyla aboneliğinizden düşer. GLM 5.3 Flash, 11 Ekim'de daha düşük bir düşünme
             ayarıyla eklendi, bu onu hızlı ve ucuz yaptı. Ayrıntıları daha zayıf olduğu için
@@ -1584,7 +1619,13 @@
             dokusu, sonra sahnesiz bir cevap). DeepSeek V4.1 Flash 1214 ve 1017 14 Aralık'ta
             OpenRouter üzerinden eklendi, onarım turu olmadan bitti; o gün çıkan 1214 çok daha iyi
             çiziyor ama iki kat uzun sürdü. Ayrı bir 3D testinde 1214'ün sahne kodu iki kez çıktı
-            sınırında kesildi.
+            sınırında kesildi. Muse Glimmer 1.5 ve Inkling 2 Mini 20 Aralık'ta
+            eklendi; ikisi de RTX 5090'lı bir masaüstü bilgisayarda llama.cpp ve CUDA ile, düşünme
+            açık çalıştı, bu yüzden süreleri Mac ile karşılaştırılamaz. Glimmer onarım turu olmadan
+            2,4 dakikada bitirdi, en hızlı yerel deneme bu; ama çizimleri basit çöp adamlar,
+            bindirme kutularındaki yazılar yarım kalıyor. Inkling bir onarım turuna ihtiyaç duydu;
+            bilgi yağmuru etiketli kısa çizgilerden oluşuyor. Aynı bilgisayarda Qwen4 35B A3B 4,2
+            dakika, Qwen 3.8 27B 14,4 dakika sürdü.
           </p>
           <p class="note">
             Yerel modelleri ayrıca dört farklı bilgisayarda test ettik: Qwen 3.8 27B ve Inkling 2
@@ -1646,7 +1687,7 @@
                 Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla;
                 Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax,
                 Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio ya da Ollama'daki yerel bir
-                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz modeli
+                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz iki modeli
                 aynı klip üzerinde karşılaştırıyor.
               </p>
             </details>
