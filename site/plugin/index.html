@@ -131,7 +131,7 @@
                 "name": "Which AI models does it work with?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Your Claude, ChatGPT or Grok plan through Claude Code, Codex or Grok CLI; your Google account through Antigravity CLI; API keys for Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai and OpenRouter; or a local model in LM Studio or Ollama. Only models that can see images are offered. The benchmark above compares thirty-two of them on the same clip."
+                  "text": "Your Claude, ChatGPT or Grok plan through Claude Code, Codex or Grok CLI; your Google account through Antigravity CLI; API keys for Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai and OpenRouter; or a local model in LM Studio or Ollama. Only models that can see images are offered. The benchmark above compares thirty-three of them on the same clip."
                 }
               },
               {
@@ -991,7 +991,7 @@
           <div class="head">
             <span class="tc">10 · BENCHMARK</span>
             <div>
-              <h2>Thirty-two models, one clip.</h2>
+              <h2>Thirty-three models, one clip.</h2>
               <p>
                 The same 11 second range and three frames, Whiteboard style, Automatic mode. Every
                 model planned, chose fullscreen or overlay, wrote the code and rendered. All of them
@@ -1010,6 +1010,17 @@
             </button>
           </div>
           <div class="bench">
+            <figure data-via="plan">
+              <video
+                src="../assets/bench/opus-5-6.mp4"
+                poster="../assets/bench/opus-5-6.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>Claude Opus 5.6<i>3.9 min</i></figcaption>
+            </figure>
             <figure data-via="plan">
               <video
                 src="../assets/bench/opus-5-5.mp4"
@@ -1384,6 +1395,12 @@
               </thead>
               <tbody>
                 <tr data-via="plan">
+                  <td>Claude Opus 5.6</td>
+                  <td>Claude plan</td>
+                  <td class="n" data-sort="3.9">3.9 min</td>
+                  <td class="n" data-sort="1.56">$1.56</td>
+                </tr>
+                <tr data-via="plan">
                   <td>Claude Opus 5.5<b class="pick">Recommended</b></td>
                   <td>Claude plan</td>
                   <td class="n" data-sort="7.8">7.8 min</td>
@@ -1614,7 +1631,10 @@
             Glimmer finished in 2.4 min with no repair rounds, the fastest local run, but its
             drawings are simple stick figures and the text in its overlay boxes is left half written.
             Inkling needed one repair round; its rain of information is a row of short labelled
-            lines. On the same PC Qwen4 35B A3B took 4.2 min and Qwen 3.8 27B took 14.4 min.
+            lines. On the same PC Qwen4 35B A3B took 4.2 min and Qwen 3.8 27B took 14.4 min. Claude
+            Opus 5.6 was added on 23 December through the Claude plan, with no repair rounds. It
+            draws better than Opus 5.5, which took 5.9 min when it was run again on 2 December with
+            the same version of Kilnframe; the umbrella in its second scene comes late.
           </p>
         </div>
       </section>
@@ -1676,7 +1696,7 @@
                 Your Claude, ChatGPT or Grok plan through Claude Code, Codex or Grok CLI; your
                 Google account through Antigravity CLI; API keys for Claude, OpenAI, Gemini, xAI,
                 MiniMax, Z.ai and OpenRouter; or a local model in LM Studio or Ollama. Only models
-                that can see images are offered. The benchmark above compares thirty-two of them on the
+                that can see images are offered. The benchmark above compares thirty-three of them on the
                 same clip.
               </p>
             </details>

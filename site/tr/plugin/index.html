@@ -128,7 +128,7 @@
                 "name": "Hangi yapay zeka modelleriyle çalışır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz iki modeli aynı klip üzerinde karşılaştırıyor."
+                  "text": "Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla; Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax, Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio veya Ollama'daki yerel bir modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz üç modeli aynı klip üzerinde karşılaştırıyor."
                 }
               },
               {
@@ -999,7 +999,7 @@
           <div class="head">
             <span class="tc">10 · BENCHMARK</span>
             <div>
-              <h2>Otuz iki model, tek klip.</h2>
+              <h2>Otuz üç model, tek klip.</h2>
               <p>
                 Aynı 11 saniyelik aralık ve üç kare, Beyaz Tahta stili, Otomatik mod. Her model
                 planladı, tam ekran ya da üst katman kararını verdi, kodu yazdı ve render aldı.
@@ -1018,6 +1018,17 @@
             </button>
           </div>
           <div class="bench">
+            <figure data-via="plan">
+              <video
+                src="../../assets/bench/opus-5-6.mp4"
+                poster="../../assets/bench/opus-5-6.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <figcaption>Claude Opus 5.6<i>3,9 dk</i></figcaption>
+            </figure>
             <figure data-via="plan">
               <video
                 src="../../assets/bench/opus-5-5.mp4"
@@ -1394,6 +1405,12 @@
               </thead>
               <tbody>
                 <tr data-via="plan">
+                  <td>Claude Opus 5.6</td>
+                  <td>Claude planı</td>
+                  <td class="n" data-sort="3.9">3,9 dk</td>
+                  <td class="n" data-sort="1.56">1,56 $</td>
+                </tr>
+                <tr data-via="plan">
                   <td>Claude Opus 5.5<b class="pick">Önerilen</b></td>
                   <td>Claude planı</td>
                   <td class="n" data-sort="7.8">7,8 dk</td>
@@ -1625,7 +1642,10 @@
             2,4 dakikada bitirdi, en hızlı yerel deneme bu; ama çizimleri basit çöp adamlar,
             bindirme kutularındaki yazılar yarım kalıyor. Inkling bir onarım turuna ihtiyaç duydu;
             bilgi yağmuru etiketli kısa çizgilerden oluşuyor. Aynı bilgisayarda Qwen4 35B A3B 4,2
-            dakika, Qwen 3.8 27B 14,4 dakika sürdü.
+            dakika, Qwen 3.8 27B 14,4 dakika sürdü. Claude Opus 5.6 23 Aralık'ta Claude planıyla
+            eklendi, onarıma gerek kalmadı. Opus 5.5'ten daha iyi çiziyor; 5.5, 2 Aralık'ta
+            Kilnframe'in aynı sürümüyle yeniden çalıştırıldığında 5,9 dakika sürmüştü. İkinci
+            sahnesindeki şemsiye geç geliyor.
           </p>
           <p class="note">
             Yerel modelleri ayrıca dört farklı bilgisayarda test ettik: Qwen 3.8 27B ve Inkling 2
@@ -1687,7 +1707,7 @@
                 Claude Code, Codex ya da Grok CLI üzerinden Claude, ChatGPT ya da Grok planınızla;
                 Antigravity CLI üzerinden Google hesabınızla; Claude, OpenAI, Gemini, xAI, MiniMax,
                 Z.ai ve OpenRouter API anahtarlarıyla; ya da LM Studio ya da Ollama'daki yerel bir
-                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz iki modeli
+                modelle. Sadece görsel okuyabilen modeller sunulur. Yukarıdaki benchmark otuz üç modeli
                 aynı klip üzerinde karşılaştırıyor.
               </p>
             </details>
